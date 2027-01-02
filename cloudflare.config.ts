@@ -34,6 +34,9 @@ const deployment: Deployment = existsSync(deploymentFile)
 export default defineConfig({
   worker: {
     name: deployment.workerName,
+    // Served only on the custom domain.
+    workersDev: false,
+    previewUrls: false,
     compatibilityDate: "2026-07-17",
     compatibilityFlags: ["nodejs_compat"],
     entrypoint: "@tanstack/react-start/server-entry",
