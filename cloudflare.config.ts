@@ -34,6 +34,9 @@ const deployment: Deployment = existsSync(deploymentFile)
 export default defineConfig({
   worker: {
     name: deployment.workerName,
+    // Served only on the custom domain.
+    workersDev: false,
+    previewUrls: false,
     compatibilityDate: "2026-07-17",
     compatibilityFlags: ["nodejs_compat"],
     entrypoint: "@tanstack/react-start/server-entry",
@@ -42,7 +45,7 @@ export default defineConfig({
     },
     env: {
       /** Upload metadata, comments, likes and views. The worker creates its own tables. */
-      DB: bindings.d1({ name: deployment.databaseName, id: deployment.databaseId }),
+      DB: bindings.d1({ id: deployment.databaseId }),
       /** Screenshots, recordings, posters, transcripts and storyboards. */
       BUCKET: bindings.r2({ name: deployment.bucketName }),
       /** The token Screendrop sends as `Authorization: Bearer …`. */
